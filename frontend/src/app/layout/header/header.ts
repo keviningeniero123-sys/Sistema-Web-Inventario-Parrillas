@@ -53,5 +53,8 @@ export class Header {
 }
 
     this.titulo.set('Panel principal');
-  }
+ if (url.startsWith('/compras')) {
+  this.titulo.set('Compras');
+  return;
+} }
 }

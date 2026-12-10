@@ -1,5 +1,7 @@
+
 <div class="inventory-page">
 
+  <!-- ENCABEZADO -->
   <div class="page-heading">
     <span class="eyebrow">INVENTARIO</span>
 
@@ -11,7 +13,6 @@
   </div>
 
   <!-- RESUMEN -->
-
   <section class="summary-grid">
 
     <div class="summary-main">
@@ -22,12 +23,13 @@
 
       <div>
         <span>RESUMEN DE EXISTENCIAS</span>
-        <h2>Inventario al día</h2>
-        <p>Todos los productos registrados tienen existencias.</p>
+        <h2>Inventario actualizado</h2>
+        <p>Consulta los productos y sus cantidades disponibles.</p>
       </div>
 
     </div>
 
+    <!-- TOTAL PRODUCTOS -->
     <div class="summary-card">
 
       <div class="summary-small-icon">
@@ -35,12 +37,13 @@
       </div>
 
       <div>
-        <strong>5</strong>
+        <strong>{{ productosService.productos().length }}</strong>
         <span>Productos</span>
       </div>
 
     </div>
 
+    <!-- TOTAL CATEGORÍAS -->
     <div class="summary-card highlighted">
 
       <div class="summary-small-icon">
@@ -48,7 +51,7 @@
       </div>
 
       <div>
-        <strong>4</strong>
+        <strong>{{ totalCategorias }}</strong>
         <span>Categorías</span>
       </div>
 
@@ -56,8 +59,7 @@
 
   </section>
 
-  <!-- TABLA -->
-
+  <!-- TABLA DE INVENTARIO -->
   <section class="inventory-card">
 
     <div class="toolbar">
@@ -71,19 +73,25 @@
       </div>
 
       <select class="category-filter">
-        <option>Categorías</option>
-        <option>Carnes</option>
-        <option>Embutidos</option>
-        <option>Insumos</option>
-        <option>Bebidas</option>
+        <option value="">Todas las categorías</option>
+        <option value="Carnes">Carnes</option>
+        <option value="Embutidos">Embutidos</option>
+        <option value="Insumos">Insumos</option>
+        <option value="Bebidas">Bebidas</option>
       </select>
 
-      <button class="new-product-button">
+      <button
+        type="button"
+        class="new-product-button"
+        routerLink="/productos">
+
         ＋ Nuevo producto
+
       </button>
 
     </div>
 
+    <!-- TABLA -->
     <div class="table-wrapper">
 
       <table>
@@ -102,120 +110,106 @@
 
         <tbody>
 
-          <tr>
-            <td>P001</td>
+          @for (
+            producto of productosService.productos();
+            track producto.id
+          ) {
 
-            <td>
-              <div class="product-name">
-                <span class="product-icon red">◇</span>
-                <strong>Carne de res</strong>
-              </div>
-            </td>
+            <tr>
 
-            <td>Carnes</td>
-            <td>kg</td>
-            <td><strong>22</strong></td>
+              <!-- CÓDIGO -->
+              <td>
+                {{ producto.codigo }}
+              </td>
 
-            <td>
-              <span class="status">
-                ✓ Disponible
-              </span>
-            </td>
+              <!-- PRODUCTO -->
+              <td>
 
-            <td class="arrow">›</td>
-          </tr>
+                <div class="product-name">
 
-          <tr>
-            <td>P002</td>
+                  <span
+                    class="product-icon"
+                    [class.red]="producto.categoria === 'Carnes'"
+                    [class.yellow]="producto.categoria === 'Insumos'"
+                    [class.pink]="producto.categoria === 'Embutidos'"
+                    [class.blue]="producto.categoria === 'Bebidas'">
 
-            <td>
-              <div class="product-name">
-                <span class="product-icon yellow">◇</span>
-                <strong>Pollo</strong>
-              </div>
-            </td>
+                    ◇
 
-            <td>Carnes</td>
-            <td>kg</td>
-            <td><strong>15</strong></td>
+                  </span>
 
-            <td>
-              <span class="status">
-                ✓ Disponible
-              </span>
-            </td>
+                  <strong>
+                    {{ producto.nombre }}
+                  </strong>
 
-            <td class="arrow">›</td>
-          </tr>
+                </div>
 
-          <tr>
-            <td>P003</td>
+              </td>
 
-            <td>
-              <div class="product-name">
-                <span class="product-icon pink">◇</span>
-                <strong>Chorizo</strong>
-              </div>
-            </td>
+              <!-- CATEGORÍA -->
+              <td>
+                {{ producto.categoria }}
+              </td>
 
-            <td>Embutidos</td>
-            <td>unidad</td>
-            <td><strong>30</strong></td>
+              <!-- UNIDAD -->
+              <td>
+                {{ producto.unidad }}
+              </td>
 
-            <td>
-              <span class="status">
-                ✓ Disponible
-              </span>
-            </td>
+              <!-- EXISTENCIA -->
+              <td>
+                <strong>
+                  {{ producto.stockActual }} {{ producto.unidad }}
+                </strong>
+              </td>
 
-            <td class="arrow">›</td>
-          </tr>
+              <!-- ESTADO -->
+              <td>
 
-          <tr>
-            <td>P004</td>
+                @if (producto.stockActual <= 0) {
 
-            <td>
-              <div class="product-name">
-                <span class="product-icon gray">◇</span>
-                <strong>Carbón</strong>
-              </div>
-            </td>
+                  <span class="status out-stock">
+                    Sin stock
+                  </span>
 
-            <td>Insumos</td>
-            <td>kg</td>
-            <td><strong>12</strong></td>
+                } @else if (
+                  producto.stockMinimo > 0 &&
+                  producto.stockActual <= producto.stockMinimo
+                ) {
 
-            <td>
-              <span class="status">
-                ✓ Disponible
-              </span>
-            </td>
+                  <span class="status low-stock">
+                    Stock bajo
+                  </span>
 
-            <td class="arrow">›</td>
-          </tr>
+                } @else {
 
-          <tr>
-            <td>P005</td>
+                  <span class="status">
+                    ✓ Disponible
+                  </span>
 
-            <td>
-              <div class="product-name">
-                <span class="product-icon blue">◇</span>
-                <strong>Gaseosa</strong>
-              </div>
-            </td>
+                }
 
-            <td>Bebidas</td>
-            <td>unidad</td>
-            <td><strong>24</strong></td>
+              </td>
 
-            <td>
-              <span class="status">
-                ✓ Disponible
-              </span>
-            </td>
+              <td class="arrow">
+                ›
+              </td>
 
-            <td class="arrow">›</td>
-          </tr>
+            </tr>
+
+          } @empty {
+
+            <tr>
+              <td colspan="7" class="empty-inventory">
+
+                <strong>No hay productos registrados.</strong>
+
+                <p>Registra un producto para comenzar a gestionar tu inventario.</p>
+
+              </td>
+            </tr>
+
+          }
 
         </tbody>
 
@@ -223,8 +217,15 @@
 
     </div>
 
+    <!-- PIE DE TABLA -->
     <div class="table-footer">
-      Mostrando 5 de 5 productos
+
+      Mostrando
+      {{ productosService.productos().length }}
+      de
+      {{ productosService.productos().length }}
+      productos
+
     </div>
 
   </section>

@@ -309,3 +309,32 @@ td {
   }
 
 }
+/* ESTADOS DEL INVENTARIO */
+
+.status.low-stock {
+  background: #fff3df;
+  color: #a46d24;
+}
+
+.status.out-stock {
+  background: #fbeceb;
+  color: #b64242;
+}
+
+/* MENSAJE SIN PRODUCTOS */
+
+.empty-inventory {
+  text-align: center;
+  padding: 35px !important;
+}
+
+.empty-inventory strong {
+  color: #294238;
+  font-size: 13px;
+}
+
+.empty-inventory p {
+  color: #89938d;
+  font-size: 11px;
+  margin-top: 7px;
+}

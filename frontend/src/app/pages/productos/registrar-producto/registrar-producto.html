@@ -1,47 +1,46 @@
+
 <div class="product-page">
 
   <div class="page-heading">
     <span class="eyebrow">PRODUCTOS</span>
-
     <h1>Registrar producto</h1>
-
-    <p>
-      Agrega un producto o insumo al inventario del restaurante.
-    </p>
+    <p>Agrega un producto o insumo al inventario del restaurante.</p>
   </div>
 
   <div class="page-grid">
 
-    <!-- FORMULARIO -->
     <section class="product-card">
 
       <div class="card-header">
         <div class="header-icon">◇</div>
-
         <div>
           <h2>Datos del producto</h2>
           <p>Identificación, unidad de medida y existencias iniciales.</p>
         </div>
       </div>
 
-      <form>
+      <form (ngSubmit)="guardarProducto()">
 
         <div class="form-row row-main">
 
-          <div class="form-group code">
+          <div class="form-group">
             <label>Código</label>
-
             <input
               type="text"
-              value="P001">
+              name="codigo"
+              [(ngModel)]="codigo"
+              placeholder="Ej. P006"
+              required>
           </div>
 
-          <div class="form-group product-name">
+          <div class="form-group">
             <label>Nombre del producto</label>
-
             <input
               type="text"
-              value="Carne de res">
+              name="nombre"
+              [(ngModel)]="nombre"
+              placeholder="Nombre del producto"
+              required>
           </div>
 
         </div>
@@ -50,30 +49,31 @@
 
           <div class="form-group">
             <label>Categoría</label>
-
-            <select>
-              <option>Carnes</option>
-              <option>Embutidos</option>
-              <option>Insumos</option>
-              <option>Bebidas</option>
+            <select name="categoria" [(ngModel)]="categoria">
+              <option value="Carnes">Carnes</option>
+              <option value="Embutidos">Embutidos</option>
+              <option value="Insumos">Insumos</option>
+              <option value="Bebidas">Bebidas</option>
             </select>
           </div>
 
           <div class="form-group">
             <label>Unidad de medida</label>
-
-            <select>
-              <option>kg</option>
-              <option>unidad</option>
+            <select name="unidad" [(ngModel)]="unidad">
+              <option value="kg">kg</option>
+              <option value="unidad">unidad</option>
             </select>
           </div>
 
           <div class="form-group">
             <label>Cantidad inicial</label>
-
             <input
               type="number"
-              value="20">
+              name="cantidadInicial"
+              [(ngModel)]="cantidadInicial"
+              min="0"
+              step="0.01"
+              required>
           </div>
 
         </div>
@@ -82,30 +82,33 @@
 
           <div class="form-group stock-min">
             <label>Stock mínimo</label>
-
             <input
               type="number"
-              value="5">
+              name="stockMinimo"
+              [(ngModel)]="stockMinimo"
+              min="0"
+              step="0.01"
+              required>
 
-            <small>
-              Nivel de referencia para la reposición.
-            </small>
+            <small>Nivel de referencia para la reposición.</small>
           </div>
 
         </div>
 
+        @if (mensajeError) {
+          <div class="message error-message">
+            {{ mensajeError }}
+          </div>
+        }
+
         <div class="form-footer">
 
           <div class="status">
-            ✓ &nbsp; Campos completos
+            ✓ &nbsp; Campos para registrar
           </div>
 
-          <button
-            type="button"
-            class="save-button">
-
+          <button type="submit" class="save-button">
             ▣ &nbsp; Guardar producto
-
           </button>
 
         </div>
@@ -114,12 +117,9 @@
 
     </section>
 
-    <!-- INFORMACIÓN -->
     <aside class="help-card">
 
-      <div class="help-icon">
-        ▤
-      </div>
+      <div class="help-icon">▤</div>
 
       <h3>Antes de guardar</h3>
 
@@ -131,23 +131,17 @@
 
       <div class="help-item">
         <strong>Código del producto</strong>
-        <p>
-          Usa un código único para encontrarlo más rápido.
-        </p>
+        <p>Usa un código único para encontrarlo más rápido.</p>
       </div>
 
       <div class="help-item">
         <strong>Cantidad inicial</strong>
-        <p>
-          Ingresa un valor igual o mayor a cero.
-        </p>
+        <p>Ingresa un valor igual o mayor a cero.</p>
       </div>
 
       <div class="help-item">
         <strong>Stock mínimo</strong>
-        <p>
-          Define el nivel de referencia para la reposición.
-        </p>
+        <p>Define el nivel de referencia para la reposición.</p>
       </div>
 
     </aside>
