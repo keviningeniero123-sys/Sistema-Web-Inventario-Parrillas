@@ -1,0 +1,106 @@
+.sidebar {
+  width: 255px;
+  min-height: 100vh;
+  background: #103f35;
+  color: white;
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #d9f58d;
+  color: #174c3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.brand p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #cbd9d4;
+}
+
+.section-title {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #a9c1b8;
+  font-weight: bold;
+  margin: 0 10px 14px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-item {
+  color: #e6efec;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 15px;
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.menu-item:hover {
+  background: #1a5145;
+}
+
+.menu-item.active {
+  background: #d9f58d;
+  color: #153d34;
+  font-weight: bold;
+}
+
+.icon {
+  width: 20px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.location {
+  margin-top: auto;
+  background: #1a5145;
+  border-radius: 12px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.location div {
+  display: flex;
+  flex-direction: column;
+}
+
+.location strong {
+  font-size: 12px;
+}
+
+.location small {
+  color: #bfd1cb;
+  margin-top: 3px;
+}

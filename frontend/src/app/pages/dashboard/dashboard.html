@@ -1,0 +1,160 @@
+<div class="dashboard">
+
+  <div class="page-heading">
+    <span class="eyebrow">RESUMEN OPERATIVO</span>
+    <h1>Panel principal</h1>
+    <p>Revisa las existencias de la cocina y los últimos movimientos.</p>
+  </div>
+
+  <!-- Banner principal -->
+  <section class="hero-card">
+
+    <div class="hero-info">
+      <div class="hero-icon">⇄</div>
+
+      <div>
+        <span>GESTIÓN DIARIA</span>
+        <h2>Gestiona las existencias</h2>
+        <p>Registra recepciones, consumos y nuevos productos.</p>
+      </div>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn-light">↓ Registrar entrada</button>
+      <button class="btn-outline">↑ Registrar salida</button>
+      <button class="btn-outline">＋ Nuevo producto</button>
+    </div>
+
+  </section>
+
+  <!-- Resumen -->
+  <section class="stats">
+
+    <article class="stat-card">
+      <div class="stat-icon">◇</div>
+
+      <div>
+        <div class="stat-line">
+          <strong>5</strong>
+          <span>Productos registrados</span>
+        </div>
+
+        <p>Ingredientes e insumos</p>
+      </div>
+    </article>
+
+    <article class="stat-card">
+      <div class="stat-icon">▱</div>
+
+      <div>
+        <div class="stat-line">
+          <strong>4</strong>
+          <span>Categorías</span>
+        </div>
+
+        <p>Organización del inventario</p>
+      </div>
+    </article>
+
+    <article class="stat-card highlighted">
+      <div class="stat-icon">✓</div>
+
+      <div>
+        <div class="stat-line">
+          <strong>0</strong>
+          <span>Productos sin stock</span>
+        </div>
+
+        <p>Los 5 productos tienen existencias</p>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Zona inferior -->
+  <section class="bottom-grid">
+
+    <!-- Movimientos recientes -->
+    <article class="panel movements-panel">
+
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="small-icon">◷</div>
+
+          <div>
+            <h3>Movimientos recientes</h3>
+            <p>Últimas entradas y salidas registradas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="movement-row">
+        <div class="movement-icon salida">↑</div>
+
+        <div class="movement-info">
+          <strong>Salida · Carne de res</strong>
+          <span>P001 · Consumo de cocina</span>
+        </div>
+
+        <div class="movement-value">
+          <strong class="negative">-8 kg</strong>
+          <span>Stock final: 22 kg</span>
+        </div>
+      </div>
+
+      <div class="movement-row">
+        <div class="movement-icon entrada">↓</div>
+
+        <div class="movement-info">
+          <strong>Entrada · Carne de res</strong>
+          <span>P001 · 15/11/2026</span>
+        </div>
+
+        <div class="movement-value">
+          <strong class="positive">+10 kg</strong>
+          <span>Stock final: 30 kg</span>
+        </div>
+      </div>
+
+    </article>
+
+    <!-- Seguimiento -->
+    <article class="panel stock-panel">
+
+      <div class="panel-header">
+        <div class="panel-title">
+          <div class="small-icon">▣</div>
+
+          <div>
+            <h3>Seguimiento de stock</h3>
+            <p>Existencias frente al mínimo configurado.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stock-content">
+
+        <div class="stock-top">
+          <div>
+            <strong>Carne de res</strong>
+            <span>P001 · Mínimo: 5 kg</span>
+          </div>
+
+          <strong class="stock-number">22 kg</strong>
+        </div>
+
+        <div class="stock-status">
+          ✓ &nbsp; Sin reposición pendiente
+        </div>
+
+        <a class="stock-link">
+          Ver inventario →
+        </a>
+
+      </div>
+
+    </article>
+
+  </section>
+
+</div>

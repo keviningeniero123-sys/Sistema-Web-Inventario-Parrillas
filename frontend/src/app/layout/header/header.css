@@ -1,0 +1,52 @@
+.header {
+  height: 72px;
+  background: #ffffff;
+  border-bottom: 1px solid #e8ebe5;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 38px;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  font-size: 14px;
+  color: #66736d;
+}
+
+.breadcrumb strong {
+  color: #263d35;
+  font-weight: 600;
+}
+
+.separator {
+  color: #9ca7a2;
+  font-size: 19px;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 16px;
+
+  border: 1px solid #dfe6df;
+  border-radius: 25px;
+
+  background: #fbfcf9;
+
+  color: #244b3e;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.user-icon {
+  font-size: 17px;
+}
