@@ -50,3 +50,10 @@
 .user-icon {
   font-size: 17px;
 }
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  flex-shrink: 0;
+}

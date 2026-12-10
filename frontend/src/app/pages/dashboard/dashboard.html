@@ -19,11 +19,23 @@
       </div>
     </div>
 
-    <div class="hero-actions">
-      <button class="btn-light">↓ Registrar entrada</button>
-      <button class="btn-outline">↑ Registrar salida</button>
-      <button class="btn-outline">＋ Nuevo producto</button>
-    </div>
+    <button
+  class="btn-light"
+  routerLink="/movimientos/entrada">
+  ↓ Registrar entrada
+</button>
+
+<button
+  class="btn-outline"
+  routerLink="/movimientos/salida">
+  ↑ Registrar salida
+</button>
+
+<button
+  class="btn-outline"
+  routerLink="/productos">
+  ＋ Nuevo producto
+</button>
 
   </section>
 
@@ -147,9 +159,11 @@
           ✓ &nbsp; Sin reposición pendiente
         </div>
 
-        <a class="stock-link">
-          Ver inventario →
-        </a>
+       <a
+  class="stock-link"
+  routerLink="/inventario">
+  Ver inventario →
+</a>
 
       </div>
 

@@ -17,30 +17,69 @@
 
   <nav class="menu">
 
-    <a class="menu-item active">
+    <a
+      routerLink="/"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      class="menu-item">
+
       <span class="icon">⌂</span>
       <span>Panel principal</span>
     </a>
 
-    <a class="menu-item">
+    <a
+      routerLink="/productos"
+      routerLinkActive="active"
+      class="menu-item">
+
       <span class="icon">◇</span>
       <span>Productos</span>
     </a>
 
-    <a class="menu-item">
-      <span class="icon">⇄</span>
-      <span>Movimientos</span>
-    </a>
+   <div class="menu-group">
 
-    <a class="menu-item">
+  <div class="menu-item menu-title">
+    <span class="icon">⇄</span>
+    <span>Movimientos</span>
+  </div>
+
+  <a
+    routerLink="/movimientos/entrada"
+    routerLinkActive="sub-active"
+    class="submenu-item">
+
+    <span>↓</span>
+    <span>Registrar entrada</span>
+  </a>
+
+  <a
+    routerLink="/movimientos/salida"
+    routerLinkActive="sub-active"
+    class="submenu-item">
+
+    <span>↑</span>
+    <span>Registrar salida</span>
+  </a>
+
+</div>
+
+    <a
+      routerLink="/inventario"
+      routerLinkActive="active"
+      class="menu-item">
+
       <span class="icon">▣</span>
       <span>Inventario</span>
     </a>
 
-    <a class="menu-item">
-      <span class="icon">⌕</span>
-      <span>Consultas</span>
-    </a>
+    <a
+  routerLink="/reportes"
+  routerLinkActive="active"
+  class="menu-item">
+
+  <span class="icon">▤</span>
+  <span>Reportes</span>
+</a>
 
   </nav>
 

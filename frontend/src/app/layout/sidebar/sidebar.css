@@ -92,7 +92,7 @@
 }
 
 .location div {
-  display: flex;
+  display: flex;    
   flex-direction: column;
 }
 
@@ -103,4 +103,47 @@
 .location small {
   color: #bfd1cb;
   margin-top: 3px;
+}
+
+.menu-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-title {
+  cursor: default;
+}
+
+.submenu-item {
+  margin-left: 35px;
+  padding: 9px 12px;
+
+  color: #cbd9d4;
+  text-decoration: none;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  font-size: 12px;
+  border-radius: 7px;
+}
+
+.submenu-item:hover {
+  background: #1a5145;
+  color: white;
+}
+
+.submenu-item.sub-active {
+  color: #d8f68a;
+  font-weight: 600;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
 }

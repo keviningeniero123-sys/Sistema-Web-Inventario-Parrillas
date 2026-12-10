@@ -1,0 +1,137 @@
+<div class="movement-page">
+
+  <div class="page-heading">
+    <span class="eyebrow">MOVIMIENTOS</span>
+
+    <h1>Registrar entrada</h1>
+
+    <p>
+      Registra el ingreso de 10 kg de Carne de res.
+    </p>
+  </div>
+
+  <div class="page-grid">
+
+    <section class="movement-card">
+
+      <div class="card-header">
+
+        <div class="header-icon">
+          ↓
+        </div>
+
+        <div>
+          <h2>Movimiento de entrada</h2>
+          <p>Añade unidades al stock disponible.</p>
+        </div>
+
+      </div>
+
+      <div class="form-row product-row">
+
+        <div class="form-group">
+          <label>Producto</label>
+
+          <select>
+            <option>P001 - Carne de res</option>
+            <option>P002 - Pollo</option>
+            <option>P003 - Chorizo</option>
+            <option>P004 - Carbón</option>
+            <option>P005 - Gaseosa</option>
+          </select>
+        </div>
+
+        <div class="form-group stock-field">
+          <label>Stock actual</label>
+
+          <input
+            type="text"
+            value="20 kg"
+            readonly>
+        </div>
+
+      </div>
+
+      <div class="form-row">
+
+        <div class="form-group">
+          <label>Cantidad de entrada</label>
+
+          <input
+            type="number"
+            value="10">
+        </div>
+
+        <div class="form-group">
+          <label>Unidad</label>
+
+          <select>
+            <option>kg</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Fecha</label>
+
+          <input
+            type="date"
+            value="2026-11-15">
+        </div>
+
+      </div>
+
+      <div class="form-footer">
+
+        <span>
+          ▤ &nbsp; El stock se actualiza al registrar.
+        </span>
+
+        <button type="button">
+          ↓ &nbsp; Registrar entrada
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- RESULTADO -->
+
+    <aside class="result-card">
+
+      <div class="result-icon">
+        ▱
+      </div>
+
+      <span class="result-label">
+        STOCK RESULTANTE
+      </span>
+
+      <strong class="result-number">
+        30 kg
+      </strong>
+
+      <p>
+        Existencia después de registrar el movimiento.
+      </p>
+
+      <div class="divider"></div>
+
+      <div class="result-row">
+        <span>Stock actual</span>
+        <strong>20 kg</strong>
+      </div>
+
+      <div class="result-row">
+        <span>Cantidad de entrada</span>
+        <strong>+10 kg</strong>
+      </div>
+
+      <div class="calculation">
+        → &nbsp; 20 kg + 10 kg = 30 kg
+      </div>
+
+    </aside>
+
+  </div>
+
+</div>

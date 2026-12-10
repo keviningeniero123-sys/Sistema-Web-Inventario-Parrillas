@@ -1,0 +1,232 @@
+<div class="inventory-page">
+
+  <div class="page-heading">
+    <span class="eyebrow">INVENTARIO</span>
+
+    <h1>Inventario de productos</h1>
+
+    <p>
+      Consulta las existencias de tu cocina y encuentra cualquier producto.
+    </p>
+  </div>
+
+  <!-- RESUMEN -->
+
+  <section class="summary-grid">
+
+    <div class="summary-main">
+
+      <div class="summary-icon">
+        ▱
+      </div>
+
+      <div>
+        <span>RESUMEN DE EXISTENCIAS</span>
+        <h2>Inventario al día</h2>
+        <p>Todos los productos registrados tienen existencias.</p>
+      </div>
+
+    </div>
+
+    <div class="summary-card">
+
+      <div class="summary-small-icon">
+        ◇
+      </div>
+
+      <div>
+        <strong>5</strong>
+        <span>Productos</span>
+      </div>
+
+    </div>
+
+    <div class="summary-card highlighted">
+
+      <div class="summary-small-icon">
+        ▣
+      </div>
+
+      <div>
+        <strong>4</strong>
+        <span>Categorías</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- TABLA -->
+
+  <section class="inventory-card">
+
+    <div class="toolbar">
+
+      <div class="search-box">
+        <span>⌕</span>
+
+        <input
+          type="text"
+          placeholder="Buscar por nombre o código">
+      </div>
+
+      <select class="category-filter">
+        <option>Categorías</option>
+        <option>Carnes</option>
+        <option>Embutidos</option>
+        <option>Insumos</option>
+        <option>Bebidas</option>
+      </select>
+
+      <button class="new-product-button">
+        ＋ Nuevo producto
+      </button>
+
+    </div>
+
+    <div class="table-wrapper">
+
+      <table>
+
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Unidad</th>
+            <th>Disponible</th>
+            <th>Estado</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <tr>
+            <td>P001</td>
+
+            <td>
+              <div class="product-name">
+                <span class="product-icon red">◇</span>
+                <strong>Carne de res</strong>
+              </div>
+            </td>
+
+            <td>Carnes</td>
+            <td>kg</td>
+            <td><strong>22</strong></td>
+
+            <td>
+              <span class="status">
+                ✓ Disponible
+              </span>
+            </td>
+
+            <td class="arrow">›</td>
+          </tr>
+
+          <tr>
+            <td>P002</td>
+
+            <td>
+              <div class="product-name">
+                <span class="product-icon yellow">◇</span>
+                <strong>Pollo</strong>
+              </div>
+            </td>
+
+            <td>Carnes</td>
+            <td>kg</td>
+            <td><strong>15</strong></td>
+
+            <td>
+              <span class="status">
+                ✓ Disponible
+              </span>
+            </td>
+
+            <td class="arrow">›</td>
+          </tr>
+
+          <tr>
+            <td>P003</td>
+
+            <td>
+              <div class="product-name">
+                <span class="product-icon pink">◇</span>
+                <strong>Chorizo</strong>
+              </div>
+            </td>
+
+            <td>Embutidos</td>
+            <td>unidad</td>
+            <td><strong>30</strong></td>
+
+            <td>
+              <span class="status">
+                ✓ Disponible
+              </span>
+            </td>
+
+            <td class="arrow">›</td>
+          </tr>
+
+          <tr>
+            <td>P004</td>
+
+            <td>
+              <div class="product-name">
+                <span class="product-icon gray">◇</span>
+                <strong>Carbón</strong>
+              </div>
+            </td>
+
+            <td>Insumos</td>
+            <td>kg</td>
+            <td><strong>12</strong></td>
+
+            <td>
+              <span class="status">
+                ✓ Disponible
+              </span>
+            </td>
+
+            <td class="arrow">›</td>
+          </tr>
+
+          <tr>
+            <td>P005</td>
+
+            <td>
+              <div class="product-name">
+                <span class="product-icon blue">◇</span>
+                <strong>Gaseosa</strong>
+              </div>
+            </td>
+
+            <td>Bebidas</td>
+            <td>unidad</td>
+            <td><strong>24</strong></td>
+
+            <td>
+              <span class="status">
+                ✓ Disponible
+              </span>
+            </td>
+
+            <td class="arrow">›</td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+    <div class="table-footer">
+      Mostrando 5 de 5 productos
+    </div>
+
+  </section>
+
+</div>
