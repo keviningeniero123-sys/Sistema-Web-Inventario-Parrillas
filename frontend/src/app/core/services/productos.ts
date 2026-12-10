@@ -11,11 +11,31 @@ export interface Producto {
   stockMinimo: number;
 }
 
+export interface MovimientoInventario {
+  id: number;
+  codigoProducto: string;
+  nombreProducto: string;
+  tipo: 'Entrada' | 'Salida';
+  cantidad: number;
+  unidad: string;
+  motivo: string;
+  fecha: string;
+  stockAnterior: number;
+  stockResultante: number;
+}
+
+export interface ResultadoMovimiento {
+  exitoso: boolean;
+  mensaje: string;
+  stockActual?: number;
+}
+
 @Injectable({
   providedIn: 'root'
 })
 export class ProductosService {
 
+  // INVENTARIO INICIAL
   private listaProductos = signal<Producto[]>([
     {
       id: 1,
@@ -23,7 +43,7 @@ export class ProductosService {
       nombre: 'Carne de res',
       categoria: 'Carnes',
       unidad: 'kg',
-      stockActual: 22,
+      stockActual: 20,
       stockMinimo: 5
     },
     {
@@ -64,8 +84,14 @@ export class ProductosService {
     }
   ]);
 
+  // HISTORIAL DE MOVIMIENTOS
+  private listaMovimientos = signal<MovimientoInventario[]>([]);
+
   productos = this.listaProductos.asReadonly();
 
+  movimientos = this.listaMovimientos.asReadonly();
+
+  // REGISTRAR PRODUCTO
   agregarProducto(producto: Omit<Producto, 'id'>): boolean {
 
     const existe = this.listaProductos().some(
@@ -88,10 +114,140 @@ export class ProductosService {
     return true;
   }
 
+  // BUSCAR PRODUCTO
   buscarProducto(codigo: string): Producto | undefined {
+
     return this.listaProductos().find(
       p => p.codigo === codigo
     );
+
+  }
+
+  // REGISTRAR ENTRADA
+  registrarEntrada(
+    codigo: string,
+    cantidad: number,
+    motivo: string,
+    fecha: string
+  ): ResultadoMovimiento {
+
+    const producto = this.buscarProducto(codigo);
+
+    if (!producto) {
+      return {
+        exitoso: false,
+        mensaje: 'Producto no encontrado.'
+      };
+    }
+
+    if (!Number.isFinite(cantidad) || cantidad <= 0) {
+      return {
+        exitoso: false,
+        mensaje: 'La cantidad debe ser mayor que cero.'
+      };
+    }
+
+    const stockAnterior = producto.stockActual;
+    const stockResultante = stockAnterior + cantidad;
+
+    // Actualizar inventario
+    this.listaProductos.update(productos =>
+      productos.map(p =>
+        p.codigo === codigo
+          ? { ...p, stockActual: stockResultante }
+          : p
+      )
+    );
+
+    // Guardar movimiento
+    this.listaMovimientos.update(movimientos => [
+      {
+        id: Date.now(),
+        codigoProducto: producto.codigo,
+        nombreProducto: producto.nombre,
+        tipo: 'Entrada',
+        cantidad,
+        unidad: producto.unidad,
+        motivo,
+        fecha,
+        stockAnterior,
+        stockResultante
+      },
+      ...movimientos
+    ]);
+
+    return {
+      exitoso: true,
+      mensaje: 'Entrada registrada correctamente.',
+      stockActual: stockResultante
+    };
+  }
+
+  // REGISTRAR SALIDA
+  registrarSalida(
+    codigo: string,
+    cantidad: number,
+    motivo: string,
+    fecha: string
+  ): ResultadoMovimiento {
+
+    const producto = this.buscarProducto(codigo);
+
+    if (!producto) {
+      return {
+        exitoso: false,
+        mensaje: 'Producto no encontrado.'
+      };
+    }
+
+    if (!Number.isFinite(cantidad) || cantidad <= 0) {
+      return {
+        exitoso: false,
+        mensaje: 'La cantidad debe ser mayor que cero.'
+      };
+    }
+
+    if (cantidad > producto.stockActual) {
+      return {
+        exitoso: false,
+        mensaje: `Stock insuficiente. Solo hay ${producto.stockActual} ${producto.unidad} disponibles.`
+      };
+    }
+
+    const stockAnterior = producto.stockActual;
+    const stockResultante = stockAnterior - cantidad;
+
+    // Actualizar inventario
+    this.listaProductos.update(productos =>
+      productos.map(p =>
+        p.codigo === codigo
+          ? { ...p, stockActual: stockResultante }
+          : p
+      )
+    );
+
+    // Guardar movimiento
+    this.listaMovimientos.update(movimientos => [
+      {
+        id: Date.now(),
+        codigoProducto: producto.codigo,
+        nombreProducto: producto.nombre,
+        tipo: 'Salida',
+        cantidad,
+        unidad: producto.unidad,
+        motivo,
+        fecha,
+        stockAnterior,
+        stockResultante
+      },
+      ...movimientos
+    ]);
+
+    return {
+      exitoso: true,
+      mensaje: 'Salida registrada correctamente.',
+      stockActual: stockResultante
+    };
   }
 
 }
