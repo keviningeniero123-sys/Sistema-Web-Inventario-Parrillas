@@ -12,30 +12,29 @@
   <section class="filters-card">
 
     <div class="filters-heading">
-      <div>
-        <h2>Filtros de búsqueda</h2>
-        <p>Selecciona los criterios para consultar las compras.</p>
-      </div>
+      <h2>Filtros de búsqueda</h2>
+      <p>Consulta las compras registradas en el sistema.</p>
     </div>
 
     <div class="filters-grid">
 
       <div class="filter-group">
         <label>Fecha inicial</label>
-        <input type="date" value="2026-12-01">
+        <input type="date">
       </div>
 
       <div class="filter-group">
         <label>Fecha final</label>
-        <input type="date" value="2026-12-09">
+        <input type="date">
       </div>
 
       <div class="filter-group">
         <label>Proveedor</label>
         <select>
-          <option>Todos los proveedores</option>
+          <option value="">Todos los proveedores</option>
           <option>Proveedor de carnes</option>
           <option>Proveedor avícola</option>
+          <option>Proveedor de embutidos</option>
           <option>Proveedor de insumos</option>
         </select>
       </div>
@@ -43,87 +42,122 @@
       <div class="filter-group">
         <label>Estado de pago</label>
         <select>
-          <option>Todos los estados</option>
+          <option value="">Todos los estados</option>
           <option>Pagado</option>
+          <option>Parcial</option>
           <option>Pendiente</option>
-          <option>Anulado</option>
         </select>
       </div>
 
       <div class="filter-group">
         <label>Método de pago</label>
         <select>
-          <option>Todos los métodos</option>
+          <option value="">Todos los métodos</option>
           <option>Efectivo</option>
           <option>Yape / Plin</option>
-          <option>Transferencia</option>
+          <option>Transferencia bancaria</option>
           <option>Tarjeta</option>
         </select>
       </div>
 
       <div class="filter-actions">
-        <button class="filter-button">⌕ Filtrar</button>
-        <button class="clear-button">Limpiar</button>
+        <button class="filter-button" type="button">
+          ⌕ Filtrar
+        </button>
+
+        <button class="clear-button" type="button">
+          Limpiar
+        </button>
       </div>
 
     </div>
+
   </section>
 
   <!-- INDICADORES -->
   <section class="metrics-grid">
 
     <article class="metric-card">
+
       <div class="metric-icon green">S/</div>
+
       <div>
         <span>Total comprado</span>
-        <strong>S/ 4,850.00</strong>
-        <small>Importe de compras</small>
+
+        <strong>
+          S/ {{ totalComprado.toFixed(2) }}
+        </strong>
+
+        <small>Importe de todas las compras</small>
       </div>
+
     </article>
 
     <article class="metric-card">
+
       <div class="metric-icon blue">▤</div>
+
       <div>
         <span>Compras registradas</span>
-        <strong>35</strong>
+
+        <strong>{{ totalCompras }}</strong>
+
         <small>Operaciones realizadas</small>
       </div>
+
     </article>
 
     <article class="metric-card">
+
       <div class="metric-icon yellow">▱</div>
+
       <div>
         <span>Cantidad adquirida</span>
-        <strong>580 kg</strong>
-        <small>Peso total comprado</small>
+
+        <strong>{{ totalKg }} kg</strong>
+
+        <small>{{ totalUnidades }} unidades</small>
       </div>
+
     </article>
 
     <article class="metric-card pending-card">
+
       <div class="metric-icon red">!</div>
+
       <div>
         <span>Pagos pendientes</span>
-        <strong>S/ 650.00</strong>
+
+        <strong>
+          S/ {{ totalPendiente.toFixed(2) }}
+        </strong>
+
         <small>Importe por cancelar</small>
       </div>
+
     </article>
 
   </section>
 
-  <!-- TABLA DE COMPRAS -->
+  <!-- DETALLE DE COMPRAS -->
   <section class="purchases-card">
 
     <div class="table-heading">
+
       <div>
         <h2>Detalle de compras</h2>
         <p>Historial de productos adquiridos a proveedores.</p>
       </div>
 
-      <span class="records-badge">35 registros</span>
+      <span class="records-badge">
+        {{ totalCompras }} compras
+      </span>
+
     </div>
 
     <div class="table-search">
       <span>⌕</span>
+
       <input
         type="text"
         placeholder="Buscar por código, proveedor o producto">
@@ -142,60 +176,85 @@
             <th>Cantidad</th>
             <th>Precio unitario</th>
             <th>Método de pago</th>
-            <th>Estado</th>
-            <th>Total</th>
+            <th>Estado de pago</th>
+            <th>Recepción</th>
+            <th>Total compra</th>
           </tr>
         </thead>
 
         <tbody>
 
-          <tr>
-            <td>CP001</td>
-            <td>09/12/2026</td>
-            <td>Proveedor de carnes</td>
-            <td><strong>Carne de res</strong></td>
-            <td>50 kg</td>
-            <td>S/ 28.00</td>
-            <td>Transferencia</td>
-            <td><span class="status paid">Pagado</span></td>
-            <td><strong>S/ 1,400.00</strong></td>
-          </tr>
+          @for (fila of filasReporte; track fila.id) {
 
-          <tr>
-            <td>CP002</td>
-            <td>09/12/2026</td>
-            <td>Proveedor avícola</td>
-            <td><strong>Pollo</strong></td>
-            <td>40 kg</td>
-            <td>S/ 12.00</td>
-            <td>Efectivo</td>
-            <td><span class="status paid">Pagado</span></td>
-            <td><strong>S/ 480.00</strong></td>
-          </tr>
+            <tr>
 
-          <tr>
-            <td>CP003</td>
-            <td>08/12/2026</td>
-            <td>Proveedor de embutidos</td>
-            <td><strong>Chorizo</strong></td>
-            <td>20 kg</td>
-            <td>S/ 25.00</td>
-            <td>Yape</td>
-            <td><span class="status pending">Pendiente</span></td>
-            <td><strong>S/ 500.00</strong></td>
-          </tr>
+              <td>{{ fila.codigo }}</td>
 
-          <tr>
-            <td>CP004</td>
-            <td>08/12/2026</td>
-            <td>Proveedor de insumos</td>
-            <td><strong>Carbón</strong></td>
-            <td>30 kg</td>
-            <td>S/ 4.00</td>
-            <td>Efectivo</td>
-            <td><span class="status paid">Pagado</span></td>
-            <td><strong>S/ 120.00</strong></td>
-          </tr>
+              <td>{{ fila.fecha }}</td>
+
+              <td>{{ fila.proveedor }}</td>
+
+              <td>
+                <strong>{{ fila.producto }}</strong>
+              </td>
+
+              <td>
+                {{ fila.cantidad }} {{ fila.unidad }}
+              </td>
+
+              <td>
+                S/ {{ fila.precioUnitario.toFixed(2) }}
+              </td>
+
+              <td>{{ fila.metodoPago }}</td>
+
+              <td>
+
+                <span
+                  class="status"
+                  [class.paid]="fila.estadoPago === 'Pagado'"
+                  [class.pending]="fila.estadoPago === 'Pendiente'"
+                  [class.partial]="fila.estadoPago === 'Parcial'">
+
+                  {{ fila.estadoPago }}
+
+                </span>
+
+              </td>
+
+              <td>{{ fila.estadoRecepcion }}</td>
+
+              <td>
+                @if (fila.esPrimerDetalle) {
+                  <strong>
+                    S/ {{ fila.totalCompra.toFixed(2) }}
+                  </strong>
+                } @else {
+                  —
+                }
+              </td>
+
+            </tr>
+
+          } @empty {
+
+            <tr>
+              <td colspan="10" class="empty-report">
+
+                <strong>Aún no hay compras registradas.</strong>
+
+                <p>
+                  Registra una compra para que aparezca en este reporte.
+                </p>
+
+                <a routerLink="/compras">
+                  + Registrar compra
+                </a>
+
+              </td>
+            </tr>
+
+          }
 
         </tbody>
 
@@ -204,8 +263,15 @@
     </div>
 
     <div class="table-footer">
-      <span>Mostrando 4 compras recientes</span>
-      <strong>Total del período: S/ 4,850.00</strong>
+
+      <span>
+        Mostrando {{ filasReporte.length }} detalles de compra
+      </span>
+
+      <strong>
+        Total del período: S/ {{ totalComprado.toFixed(2) }}
+      </strong>
+
     </div>
 
   </section>

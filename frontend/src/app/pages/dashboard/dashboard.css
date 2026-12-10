@@ -357,3 +357,40 @@
     grid-template-columns: 1fr;
   }
 }
+
+.no-movements {
+  padding: 30px 18px;
+  text-align: center;
+}
+
+.no-movements strong {
+  color: #294238;
+  font-size: 13px;
+}
+
+.no-movements p {
+  color: #89938d;
+  font-size: 11px;
+  margin-top: 7px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.no-movements {
+  padding: 30px 18px;
+  text-align: center;
+}
+
+.no-movements strong {
+  color: #294238;
+  font-size: 13px;
+}
+
+.no-movements p {
+  color: #89938d;
+  font-size: 11px;
+  margin-top: 7px;
+}

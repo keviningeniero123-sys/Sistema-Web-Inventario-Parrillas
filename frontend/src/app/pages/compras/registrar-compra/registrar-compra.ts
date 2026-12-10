@@ -2,22 +2,14 @@
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
-interface Producto {
-  id: number;
-  codigo: string;
-  nombre: string;
-  unidad: string;
-}
+import { ProductosService } from '../../../core/services/productos';
 
-interface DetalleCompra {
-  id: number;
-  codigo: string;
-  nombre: string;
-  cantidad: number;
-  unidad: string;
-  precioUnitario: number;
-  subtotal: number;
-}
+import {
+  ComprasService,
+  DetalleCompra,
+  EstadoRecepcion,
+  NuevaCompra
+} from '../../../core/services/compras';
 
 @Component({
   selector: 'app-registrar-compra',
@@ -27,76 +19,96 @@ interface DetalleCompra {
 })
 export class RegistrarCompra {
 
-  // Productos de demostración.
-  // Posteriormente se cargarán desde MySQL.
+  // DATOS DE LA COMPRA
 
-  productosDisponibles: Producto[] = [
-    { id: 1, codigo: 'P001', nombre: 'Carne de res', unidad: 'kg' },
-    { id: 2, codigo: 'P002', nombre: 'Pollo', unidad: 'kg' },
-    { id: 3, codigo: 'P003', nombre: 'Chorizo', unidad: 'kg' },
-    { id: 4, codigo: 'P004', nombre: 'Carbón', unidad: 'kg' },
-    { id: 5, codigo: 'P005', nombre: 'Gaseosa', unidad: 'unidad' }
-  ];
+  fecha = new Date().toISOString().slice(0, 10);
 
-  // Datos del producto seleccionado
+  proveedor = '';
+  rucProveedor = '';
+  tipoComprobante = '';
+  numeroComprobante = '';
 
-  productoSeleccionadoId: number | null = null;
-  cantidad = 0;
-  precioUnitario = 0;
-
-  // Productos agregados a la compra
-
-  productosCompra: DetalleCompra[] = [];
-
-  siguienteId = 1;
-
-  // Información del pago
+  metodoPago = '';
 
   montoPagado = 0;
-  estadoRecepcion = 'Pendiente de recepción';
 
-  // Mensajes
+  estadoRecepcion: EstadoRecepcion = 'Pendiente de recepción';
+
+  observaciones = '';
+
+  // SELECCIÓN DE PRODUCTOS
+
+  productoSeleccionadoId: number | null = null;
+
+  cantidad = 0;
+
+  precioUnitario = 0;
+
+  detalles: DetalleCompra[] = [];
+
+  siguienteDetalleId = 1;
+
+  // MENSAJES
 
   mensajeError = '';
 
   mensajeExito = '';
 
-  // Producto seleccionado
+  codigoCompraRegistrada = '';
 
-  get productoSeleccionado(): Producto | undefined {
-    return this.productosDisponibles.find(
-      producto => producto.id === Number(this.productoSeleccionadoId)
+  compraRegistrada = false;
+
+  constructor(
+    public productosService: ProductosService,
+    private comprasService: ComprasService
+  ) {}
+
+  // PRODUCTO SELECCIONADO
+
+  get productoSeleccionado() {
+
+    return this.productosService.productos().find(
+      p => p.id === Number(this.productoSeleccionadoId)
     );
+
   }
 
-  // Subtotal del producto actual
+  // SUBTOTAL DEL PRODUCTO
 
   get subtotalActual(): number {
-    return this.cantidad * this.precioUnitario;
+
+    return Number(this.cantidad) * Number(this.precioUnitario);
+
   }
 
-  // Total de productos agregados
+  // TOTAL DE LA COMPRA
 
   get totalCompra(): number {
-    return this.productosCompra.reduce(
+
+    return this.detalles.reduce(
       (total, producto) => total + producto.subtotal,
       0
     );
+
   }
 
-  // Cantidad de productos diferentes
+  // CANTIDAD DE PRODUCTOS DIFERENTES
 
   get cantidadProductos(): number {
-    return this.productosCompra.length;
+
+    return this.detalles.length;
+
   }
 
-  // Saldo pendiente
+  // SALDO PENDIENTE
 
   get saldoPendiente(): number {
-    return Math.max(this.totalCompra - this.montoPagado, 0);
+
+    return Math.max(this.totalCompra - Number(this.montoPagado), 0);
+
   }
 
-  // Estado del pago calculado automáticamente
+  // ESTADO DEL PAGO
 
   get estadoPago(): string {
 
@@ -109,74 +121,243 @@ export class RegistrarCompra {
     }
 
     return 'Parcial';
+
   }
 
-  // Agregar producto
+  // AGREGAR PRODUCTO
 
   agregarProducto(): void {
 
     this.mensajeError = '';
     this.mensajeExito = '';
 
+    if (!this.productoSeleccionado) {
+
+      this.mensajeError = 'Selecciona un producto.';
+
+      return;
+    }
+
+    if (!Number.isFinite(Number(this.cantidad)) || this.cantidad <= 0) {
+
+      this.mensajeError = 'La cantidad debe ser mayor que cero.';
+
+      return;
+    }
+
+    if (!Number.isFinite(Number(this.precioUnitario)) || this.precioUnitario <= 0) {
+
+      this.mensajeError = 'Ingresa un precio unitario válido.';
+
+      return;
+    }
+
     const producto = this.productoSeleccionado;
 
-    if (!producto) {
-      this.mensajeError = 'Selecciona un producto.';
+    const duplicado = this.detalles.some(
+      p => p.codigoProducto === producto.codigo
+    );
+
+    if (duplicado) {
+
+      this.mensajeError = 'Este producto ya está agregado a la compra.';
+
       return;
     }
 
-    if (this.cantidad <= 0) {
-      this.mensajeError = 'La cantidad debe ser mayor que cero.';
-      return;
-    }
+    const nuevoDetalle: DetalleCompra = {
 
-    if (this.precioUnitario <= 0) {
-      this.mensajeError = 'Ingresa un precio unitario válido.';
-      return;
-    }
+      id: this.siguienteDetalleId++,
 
-    const nuevoProducto: DetalleCompra = {
-      id: this.siguienteId++,
-      codigo: producto.codigo,
-      nombre: producto.nombre,
-      cantidad: this.cantidad,
+      codigoProducto: producto.codigo,
+
+      nombreProducto: producto.nombre,
+
+      cantidad: Number(this.cantidad),
+
       unidad: producto.unidad,
-      precioUnitario: this.precioUnitario,
-      subtotal: this.cantidad * this.precioUnitario
+
+      precioUnitario: Number(this.precioUnitario),
+
+      subtotal: this.subtotalActual
+
     };
 
-    this.productosCompra.push(nuevoProducto);
+    this.detalles = [...this.detalles, nuevoDetalle];
 
     this.mensajeExito = 'Producto agregado correctamente.';
 
     this.productoSeleccionadoId = null;
+
     this.cantidad = 0;
+
     this.precioUnitario = 0;
+
   }
 
-  // Eliminar producto
+  // ELIMINAR PRODUCTO
 
   eliminarProducto(id: number): void {
 
-    this.productosCompra = this.productosCompra.filter(
+    this.detalles = this.detalles.filter(
       producto => producto.id !== id
     );
-
-    this.mensajeError = '';
-    this.mensajeExito = 'Producto eliminado de la compra.';
-  }
-
-  // Validar monto pagado
-
-  validarMontoPagado(): void {
-
-    if (this.montoPagado < 0) {
-      this.montoPagado = 0;
-    }
 
     if (this.montoPagado > this.totalCompra) {
       this.montoPagado = this.totalCompra;
     }
+
+    this.mensajeError = '';
+
+    this.mensajeExito = 'Producto eliminado de la compra.';
+
+  }
+
+  // REGISTRAR COMPRA
+
+  registrarCompra(): void {
+
+    this.mensajeError = '';
+    this.mensajeExito = '';
+
+    if (this.compraRegistrada) {
+      this.mensajeError = 'Esta compra ya fue registrada.';
+      return;
+    }
+
+    if (!this.fecha) {
+
+      this.mensajeError = 'Selecciona la fecha de compra.';
+
+      return;
+    }
+
+    if (!this.proveedor.trim()) {
+
+      this.mensajeError = 'Selecciona un proveedor.';
+
+      return;
+    }
+
+    if (this.detalles.length === 0) {
+
+      this.mensajeError = 'Agrega al menos un producto.';
+
+      return;
+    }
+
+    if (
+      this.montoPagado > 0 &&
+      !this.metodoPago
+    ) {
+
+      this.mensajeError = 'Selecciona el método de pago.';
+
+      return;
+    }
+
+    if (
+      !Number.isFinite(Number(this.montoPagado)) ||
+      this.montoPagado < 0 ||
+      this.montoPagado > this.totalCompra
+    ) {
+
+      this.mensajeError = 'El monto pagado no puede superar el total.';
+
+      return;
+    }
+
+    const datosCompra: NuevaCompra = {
+
+      fecha: this.fecha,
+
+      proveedor: this.proveedor,
+
+      rucProveedor: this.rucProveedor,
+
+      tipoComprobante: this.tipoComprobante,
+
+      numeroComprobante: this.numeroComprobante,
+
+      metodoPago: this.metodoPago || 'Pendiente',
+
+      montoPagado: Number(this.montoPagado),
+
+      estadoRecepcion: this.estadoRecepcion,
+
+      observaciones: this.observaciones,
+
+      detalles: this.detalles.map(producto => ({
+
+        codigoProducto: producto.codigoProducto,
+
+        nombreProducto: producto.nombreProducto,
+
+        cantidad: producto.cantidad,
+
+        unidad: producto.unidad,
+
+        precioUnitario: producto.precioUnitario,
+
+        subtotal: producto.subtotal
+
+      }))
+
+    };
+
+    const resultado = this.comprasService.registrarCompra(datosCompra);
+
+    if (!resultado.exitoso) {
+
+      this.mensajeError = resultado.mensaje;
+
+      return;
+    }
+
+    this.compraRegistrada = true;
+
+    this.codigoCompraRegistrada = resultado.compra?.codigo ?? '';
+
+    this.mensajeExito =
+      `Compra ${this.codigoCompraRegistrada} registrada correctamente.`;
+
+  }
+
+  // PREPARAR UNA NUEVA COMPRA
+
+  nuevaCompra(): void {
+
+    this.fecha = new Date().toISOString().slice(0, 10);
+
+    this.proveedor = '';
+    this.rucProveedor = '';
+    this.tipoComprobante = '';
+    this.numeroComprobante = '';
+
+    this.metodoPago = '';
+
+    this.montoPagado = 0;
+
+    this.estadoRecepcion = 'Pendiente de recepción';
+
+    this.observaciones = '';
+
+    this.productoSeleccionadoId = null;
+
+    this.cantidad = 0;
+
+    this.precioUnitario = 0;
+
+    this.detalles = [];
+
+    this.compraRegistrada = false;
+
+    this.codigoCompraRegistrada = '';
+
+    this.mensajeError = '';
+
+    this.mensajeExito = '';
+
   }
 
 }

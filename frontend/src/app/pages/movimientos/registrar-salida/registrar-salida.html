@@ -1,3 +1,4 @@
+
 <div class="movement-page">
 
   <div class="page-heading">
@@ -6,106 +7,168 @@
     <h1>Registrar salida</h1>
 
     <p>
-      Registra el consumo de 8 kg de Carne de res.
+      Registra el consumo de productos del restaurante.
     </p>
   </div>
 
   <div class="page-grid">
 
+    <!-- FORMULARIO -->
     <section class="movement-card">
 
       <div class="card-header">
 
-        <div class="header-icon">
-          ↑
-        </div>
+        <div class="header-icon">↑</div>
 
         <div>
           <h2>Movimiento de salida</h2>
-          <p>Descuenta unidades del stock disponible.</p>
+          <p>Descuenta productos del stock disponible.</p>
         </div>
 
       </div>
 
-      <div class="form-row product-row">
+      <form (ngSubmit)="registrarSalida()">
 
-        <div class="form-group">
-          <label>Producto</label>
+        <div class="form-row product-row">
 
-          <select>
-            <option>P001 - Carne de res</option>
-            <option>P002 - Pollo</option>
-            <option>P003 - Chorizo</option>
-            <option>P004 - Carbón</option>
-            <option>P005 - Gaseosa</option>
-          </select>
+          <div class="form-group">
+            <label>Producto</label>
+
+            <select
+              [(ngModel)]="codigoProducto"
+              name="codigoProducto">
+
+              @for (
+                producto of productosService.productos();
+                track producto.id
+              ) {
+                <option [value]="producto.codigo">
+                  {{ producto.codigo }} - {{ producto.nombre }}
+                </option>
+              }
+
+            </select>
+          </div>
+
+          <div class="form-group stock-field">
+            <label>Stock disponible</label>
+
+            <input
+              type="text"
+              [value]="productoSeleccionado
+                ? productoSeleccionado.stockActual + ' ' + productoSeleccionado.unidad
+                : 'Sin producto'"
+              readonly>
+          </div>
+
         </div>
 
-        <div class="form-group stock-field">
-          <label>Stock disponible</label>
+        <div class="form-row">
 
-          <input
-            type="text"
-            value="30 kg"
-            readonly>
+          <div class="form-group">
+            <label>Cantidad de salida</label>
+
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              [(ngModel)]="cantidad"
+              name="cantidad">
+          </div>
+
+          <div class="form-group">
+            <label>Unidad</label>
+
+            <input
+              type="text"
+              [value]="productoSeleccionado?.unidad || ''"
+              readonly>
+          </div>
+
+          <div class="form-group">
+            <label>Fecha</label>
+
+            <input
+              type="date"
+              [(ngModel)]="fecha"
+              name="fecha">
+          </div>
+
         </div>
 
-      </div>
+        <div class="form-row">
 
-      <div class="form-row">
+          <div class="form-group">
+            <label>Motivo de salida</label>
 
-        <div class="form-group">
-          <label>Cantidad de salida</label>
+            <input
+              type="text"
+              [(ngModel)]="motivo"
+              name="motivo"
+              placeholder="Ej. Consumo de cocina">
+          </div>
 
-          <input
-            type="number"
-            value="8">
         </div>
 
-        <div class="form-group">
-          <label>Unidad</label>
+        <!-- ALERTA DE STOCK INSUFICIENTE -->
+        @if (stockInsuficiente && cantidad > 0) {
 
-          <select>
-            <option>kg</option>
-          </select>
+          <div class="movement-message error-message">
+            No se puede registrar la salida.
+            La cantidad solicitada supera el stock disponible.
+          </div>
+
+        }
+
+        <!-- MENSAJES -->
+        @if (mensajeError) {
+
+          <div class="movement-message error-message">
+            {{ mensajeError }}
+          </div>
+
+        }
+
+        @if (mensajeExito) {
+
+          <div class="movement-message success-message">
+            ✓ {{ mensajeExito }}
+          </div>
+
+        }
+
+        <div class="form-footer">
+
+          <span>
+            El stock se actualizará al registrar.
+          </span>
+
+          <button
+            type="submit"
+            [disabled]="!puedeRegistrar">
+
+            ↑ &nbsp; Registrar salida
+
+          </button>
+
         </div>
 
-        <div class="form-group">
-          <label>Motivo</label>
-
-          <input
-            type="text"
-            value="Consumo de cocina">
-        </div>
-
-      </div>
-
-      <div class="form-footer">
-
-        <span>
-          ▤ &nbsp; El stock se actualiza al registrar.
-        </span>
-
-        <button type="button">
-          ↑ &nbsp; Registrar salida
-        </button>
-
-      </div>
+      </form>
 
     </section>
 
+    <!-- RESUMEN DE STOCK -->
     <aside class="result-card">
 
-      <div class="result-icon">
-        ▱
-      </div>
+      <div class="result-icon">▱</div>
 
       <span class="result-label">
         STOCK RESULTANTE
       </span>
 
       <strong class="result-number">
-        22 kg
+        {{ stockResultantePreview }}
+        {{ productoSeleccionado?.unidad }}
       </strong>
 
       <p>
@@ -116,16 +179,28 @@
 
       <div class="result-row">
         <span>Stock disponible</span>
-        <strong>30 kg</strong>
+
+        <strong>
+          {{ productoSeleccionado?.stockActual ?? 0 }}
+          {{ productoSeleccionado?.unidad }}
+        </strong>
       </div>
 
       <div class="result-row">
         <span>Cantidad de salida</span>
-        <strong>-8 kg</strong>
+
+        <strong>
+          -{{ cantidad || 0 }}
+          {{ productoSeleccionado?.unidad }}
+        </strong>
       </div>
 
       <div class="calculation">
-        → &nbsp; 30 kg - 8 kg = 22 kg
+        {{ productoSeleccionado?.stockActual ?? 0 }}
+        - {{ cantidad || 0 }}
+        =
+        {{ stockResultantePreview }}
+        {{ productoSeleccionado?.unidad }}
       </div>
 
     </aside>

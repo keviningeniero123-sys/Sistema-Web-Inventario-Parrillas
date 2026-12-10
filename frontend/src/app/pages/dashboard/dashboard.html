@@ -1,12 +1,14 @@
+
 <div class="dashboard">
 
+  <!-- ENCABEZADO -->
   <div class="page-heading">
     <span class="eyebrow">RESUMEN OPERATIVO</span>
     <h1>Panel principal</h1>
     <p>Revisa las existencias de la cocina y los últimos movimientos.</p>
   </div>
 
-  <!-- Banner principal -->
+  <!-- BANNER PRINCIPAL -->
   <section class="hero-card">
 
     <div class="hero-info">
@@ -19,153 +21,275 @@
       </div>
     </div>
 
-    <button
-  class="btn-light"
-  routerLink="/movimientos/entrada">
-  ↓ Registrar entrada
-</button>
+    <div class="hero-actions">
 
-<button
-  class="btn-outline"
-  routerLink="/movimientos/salida">
-  ↑ Registrar salida
-</button>
+      <button
+        class="btn-light"
+        routerLink="/movimientos/entrada">
+        ↓ Registrar entrada
+      </button>
 
-<button
-  class="btn-outline"
-  routerLink="/productos">
-  ＋ Nuevo producto
-</button>
+      <button
+        class="btn-outline"
+        routerLink="/movimientos/salida">
+        ↑ Registrar salida
+      </button>
+
+      <button
+        class="btn-outline"
+        routerLink="/productos">
+        ＋ Nuevo producto
+      </button>
+
+    </div>
 
   </section>
 
-  <!-- Resumen -->
+  <!-- INDICADORES -->
   <section class="stats">
 
+    <!-- PRODUCTOS -->
     <article class="stat-card">
+
       <div class="stat-icon">◇</div>
 
       <div>
         <div class="stat-line">
-          <strong>5</strong>
+          <strong>{{ totalProductos }}</strong>
           <span>Productos registrados</span>
         </div>
 
         <p>Ingredientes e insumos</p>
       </div>
+
     </article>
 
+    <!-- CATEGORÍAS -->
     <article class="stat-card">
+
       <div class="stat-icon">▱</div>
 
       <div>
         <div class="stat-line">
-          <strong>4</strong>
+          <strong>{{ totalCategorias }}</strong>
           <span>Categorías</span>
         </div>
 
         <p>Organización del inventario</p>
       </div>
+
     </article>
 
+    <!-- PRODUCTOS SIN STOCK -->
     <article class="stat-card highlighted">
+
       <div class="stat-icon">✓</div>
 
       <div>
         <div class="stat-line">
-          <strong>0</strong>
+          <strong>{{ productosSinStock }}</strong>
           <span>Productos sin stock</span>
         </div>
 
-        <p>Los 5 productos tienen existencias</p>
+        <p>
+          {{ totalProductos - productosSinStock }}
+          de {{ totalProductos }} productos tienen existencias.
+        </p>
       </div>
+
     </article>
 
   </section>
 
-  <!-- Zona inferior -->
+  <!-- ZONA INFERIOR -->
   <section class="bottom-grid">
 
-    <!-- Movimientos recientes -->
+    <!-- MOVIMIENTOS RECIENTES -->
     <article class="panel movements-panel">
 
       <div class="panel-header">
+
         <div class="panel-title">
+
           <div class="small-icon">◷</div>
 
           <div>
             <h3>Movimientos recientes</h3>
             <p>Últimas entradas y salidas registradas.</p>
           </div>
+
         </div>
+
       </div>
 
-      <div class="movement-row">
-        <div class="movement-icon salida">↑</div>
+      @if (productosService.movimientos().length > 0) {
 
-        <div class="movement-info">
-          <strong>Salida · Carne de res</strong>
-          <span>P001 · Consumo de cocina</span>
+        @for (
+          movimiento of productosService.movimientos();
+          track movimiento.id
+        ) {
+
+          <div class="movement-row">
+
+            <!-- ICONO DEL MOVIMIENTO -->
+            <div
+              class="movement-icon"
+              [class.entrada]="movimiento.tipo === 'Entrada'"
+              [class.salida]="movimiento.tipo === 'Salida'">
+
+              {{ movimiento.tipo === 'Entrada' ? '↓' : '↑' }}
+
+            </div>
+
+            <!-- INFORMACIÓN -->
+            <div class="movement-info">
+
+              <strong>
+                {{ movimiento.tipo }} · {{ movimiento.nombreProducto }}
+              </strong>
+
+              <span>
+                {{ movimiento.codigoProducto }} · {{ movimiento.motivo }}
+              </span>
+
+              <span>
+                {{ movimiento.fecha }}
+              </span>
+
+            </div>
+
+            <!-- CANTIDAD -->
+            <div class="movement-value">
+
+              <strong
+                [class.positive]="movimiento.tipo === 'Entrada'"
+                [class.negative]="movimiento.tipo === 'Salida'">
+
+                {{ movimiento.tipo === 'Entrada' ? '+' : '-' }}{{ movimiento.cantidad }}
+                {{ movimiento.unidad }}
+
+              </strong>
+
+              <span>
+                Stock final:
+                {{ movimiento.stockResultante }}
+                {{ movimiento.unidad }}
+              </span>
+
+            </div>
+
+          </div>
+
+        }
+
+      } @else {
+
+        <div class="no-movements">
+
+          <strong>Aún no hay movimientos registrados.</strong>
+
+          <p>Las entradas y salidas aparecerán aquí.</p>
+
         </div>
 
-        <div class="movement-value">
-          <strong class="negative">-8 kg</strong>
-          <span>Stock final: 22 kg</span>
-        </div>
-      </div>
-
-      <div class="movement-row">
-        <div class="movement-icon entrada">↓</div>
-
-        <div class="movement-info">
-          <strong>Entrada · Carne de res</strong>
-          <span>P001 · 15/11/2026</span>
-        </div>
-
-        <div class="movement-value">
-          <strong class="positive">+10 kg</strong>
-          <span>Stock final: 30 kg</span>
-        </div>
-      </div>
+      }
 
     </article>
 
-    <!-- Seguimiento -->
+    <!-- SEGUIMIENTO DE STOCK -->
     <article class="panel stock-panel">
 
       <div class="panel-header">
+
         <div class="panel-title">
+
           <div class="small-icon">▣</div>
 
           <div>
             <h3>Seguimiento de stock</h3>
             <p>Existencias frente al mínimo configurado.</p>
           </div>
+
         </div>
+
       </div>
 
-      <div class="stock-content">
+      @if (carneRes) {
 
-        <div class="stock-top">
-          <div>
-            <strong>Carne de res</strong>
-            <span>P001 · Mínimo: 5 kg</span>
+        <div class="stock-content">
+
+          <div class="stock-top">
+
+            <div>
+              <strong>{{ carneRes.nombre }}</strong>
+
+              <span>
+                {{ carneRes.codigo }} · Mínimo:
+                {{ carneRes.stockMinimo }}
+                {{ carneRes.unidad }}
+              </span>
+            </div>
+
+            <strong class="stock-number">
+              {{ carneRes.stockActual }}
+              {{ carneRes.unidad }}
+            </strong>
+
           </div>
 
-          <strong class="stock-number">22 kg</strong>
+          <!-- ESTADO DEL STOCK -->
+          @if (carneRes.stockActual <= 0) {
+
+            <div class="stock-status">
+              Sin existencias. Reposición necesaria.
+            </div>
+
+          } @else if (
+            carneRes.stockMinimo > 0 &&
+            carneRes.stockActual <= carneRes.stockMinimo
+          ) {
+
+            <div class="stock-status">
+              Stock bajo. Se recomienda reponer.
+            </div>
+
+          } @else {
+
+            <div class="stock-status">
+              ✓ Sin reposición pendiente
+            </div>
+
+          }
+
+          <a
+            class="stock-link"
+            routerLink="/inventario">
+
+            Ver inventario →
+
+          </a>
+
         </div>
 
-        <div class="stock-status">
-          ✓ &nbsp; Sin reposición pendiente
+      } @else {
+
+        <div class="stock-content">
+
+          <p>
+            No se encuentra registrado el producto P001.
+          </p>
+
+          <a
+            class="stock-link"
+            routerLink="/productos">
+
+            Registrar producto →
+
+          </a>
+
         </div>
 
-       <a
-  class="stock-link"
-  routerLink="/inventario">
-  Ver inventario →
-</a>
-
-      </div>
+      }
 
     </article>
 

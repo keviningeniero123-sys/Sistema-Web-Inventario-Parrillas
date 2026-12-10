@@ -336,3 +336,42 @@ td strong {
     flex-direction: column;
   }
 }
+
+/* ESTADOS DE PAGO */
+
+.status.partial {
+  background: #eaf0fa;
+  color: #426b9d;
+}
+
+/* TABLA SIN REGISTROS */
+
+.empty-report {
+  text-align: center;
+  padding: 45px 20px !important;
+}
+
+.empty-report strong {
+  color: #294238;
+  font-size: 13px;
+}
+
+.empty-report p {
+  color: #89938d;
+  font-size: 11px;
+  margin: 8px 0 14px;
+}
+
+.empty-report a {
+  display: inline-block;
+  color: #216b50;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* TABLA */
+
+table {
+  min-width: 1250px;
+}

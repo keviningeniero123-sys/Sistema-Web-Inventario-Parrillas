@@ -259,3 +259,27 @@
     grid-template-columns: 1fr;
   }
 }
+
+.movement-message {
+  padding: 12px 14px;
+  margin-top: 15px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.error-message {
+  background: #fff0ef;
+  border: 1px solid #f2cccc;
+  color: #b64242;
+}
+
+.success-message {
+  background: #edf7ed;
+  border: 1px solid #d2e8d4;
+  color: #287153;
+}
+
+.form-footer button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

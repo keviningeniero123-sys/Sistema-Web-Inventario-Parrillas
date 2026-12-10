@@ -1,6 +1,7 @@
 
 <div class="purchase-page">
 
+  <!-- ENCABEZADO -->
   <div class="page-heading">
     <span class="eyebrow">COMPRAS</span>
     <h1>Registrar compra</h1>
@@ -26,47 +27,75 @@
 
           <div class="form-group">
             <label>Código de compra</label>
-            <input type="text" value="Se genera automáticamente" disabled>
+            <input
+              type="text"
+              value="Se genera automáticamente"
+              disabled>
           </div>
 
           <div class="form-group">
             <label>Fecha de compra</label>
-            <input type="date">
+            <input
+              type="date"
+              [(ngModel)]="fecha"
+              name="fecha">
           </div>
 
           <div class="form-group full-width">
             <label>Proveedor</label>
-            <select>
+
+            <select
+              [(ngModel)]="proveedor"
+              name="proveedor">
+
               <option value="">Seleccionar proveedor</option>
-              <option>Proveedor de carnes</option>
-              <option>Proveedor avícola</option>
-              <option>Proveedor de embutidos</option>
-              <option>Proveedor de insumos</option>
+              <option value="Proveedor de carnes">Proveedor de carnes</option>
+              <option value="Proveedor avícola">Proveedor avícola</option>
+              <option value="Proveedor de embutidos">Proveedor de embutidos</option>
+              <option value="Proveedor de insumos">Proveedor de insumos</option>
+
             </select>
           </div>
 
           <div class="form-group">
             <label>RUC del proveedor</label>
-            <input type="text" placeholder="Número de RUC">
+
+            <input
+              type="text"
+              [(ngModel)]="rucProveedor"
+              name="rucProveedor"
+              maxlength="11"
+              placeholder="Número de RUC">
           </div>
 
           <div class="form-group">
             <label>Tipo de comprobante</label>
-            <select>
+
+            <select
+              [(ngModel)]="tipoComprobante"
+              name="tipoComprobante">
+
               <option value="">Seleccionar comprobante</option>
-              <option>Factura</option>
-              <option>Boleta</option>
-              <option>Nota de venta</option>
-              <option>Guía de remisión</option>
+              <option value="Factura">Factura</option>
+              <option value="Boleta">Boleta</option>
+              <option value="Nota de venta">Nota de venta</option>
+              <option value="Guía de remisión">Guía de remisión</option>
+
             </select>
           </div>
 
           <div class="form-group full-width">
             <label>Número de comprobante</label>
-            <input type="text" placeholder="Ej. F001-000125">
+
+            <input
+              type="text"
+              [(ngModel)]="numeroComprobante"
+              name="numeroComprobante"
+              placeholder="Ej. F001-000125">
           </div>
 
         </div>
+
       </section>
 
       <!-- PRODUCTOS ADQUIRIDOS -->
@@ -91,7 +120,7 @@
 
               <option [ngValue]="null">Seleccionar producto</option>
 
-              @for (producto of productosDisponibles; track producto.id) {
+              @for (producto of productosService.productos(); track producto.id) {
                 <option [ngValue]="producto.id">
                   {{ producto.codigo }} - {{ producto.nombre }}
                 </option>
@@ -145,6 +174,7 @@
         <button
           type="button"
           class="add-button"
+          [disabled]="compraRegistrada"
           (click)="agregarProducto()">
 
           + Agregar producto
@@ -160,11 +190,11 @@
 
         @if (mensajeExito) {
           <div class="message success-message">
-            {{ mensajeExito }}
+            ✓ {{ mensajeExito }}
           </div>
         }
 
-        <!-- DETALLE DE PRODUCTOS -->
+        <!-- TABLA DE PRODUCTOS -->
         <div class="products-table">
 
           <div class="table-title">
@@ -172,7 +202,7 @@
             <span>{{ cantidadProductos }} productos agregados</span>
           </div>
 
-          @if (productosCompra.length > 0) {
+          @if (detalles.length > 0) {
 
             <div class="purchase-table-wrapper">
 
@@ -190,12 +220,13 @@
 
                 <tbody>
 
-                  @for (producto of productosCompra; track producto.id) {
+                  @for (producto of detalles; track producto.id) {
 
                     <tr>
+
                       <td>
-                        <strong>{{ producto.nombre }}</strong>
-                        <small>{{ producto.codigo }}</small>
+                        <strong>{{ producto.nombreProducto }}</strong>
+                        <small>{{ producto.codigoProducto }}</small>
                       </td>
 
                       <td>
@@ -216,10 +247,14 @@
                         <button
                           type="button"
                           class="remove-button"
+                          [disabled]="compraRegistrada"
                           (click)="eliminarProducto(producto.id)">
+
                           Eliminar
+
                         </button>
                       </td>
+
                     </tr>
 
                   }
@@ -259,18 +294,27 @@
 
           <div class="form-group">
             <label>Método de pago</label>
-            <select>
+
+            <select
+              [(ngModel)]="metodoPago"
+              name="metodoPago">
+
               <option value="">Seleccionar método</option>
-              <option>Efectivo</option>
-              <option>Yape / Plin</option>
-              <option>Transferencia bancaria</option>
-              <option>Tarjeta</option>
+              <option value="Efectivo">Efectivo</option>
+              <option value="Yape / Plin">Yape / Plin</option>
+              <option value="Transferencia bancaria">Transferencia bancaria</option>
+              <option value="Tarjeta">Tarjeta</option>
+
             </select>
           </div>
 
           <div class="form-group">
             <label>Estado del pago</label>
-            <input type="text" [value]="estadoPago" disabled>
+
+            <input
+              type="text"
+              [value]="estadoPago"
+              disabled>
           </div>
 
           <div class="form-group">
@@ -282,7 +326,6 @@
               step="0.01"
               [max]="totalCompra"
               [(ngModel)]="montoPagado"
-              (ngModelChange)="validarMontoPagado()"
               name="montoPagado">
           </div>
 
@@ -293,16 +336,30 @@
               [(ngModel)]="estadoRecepcion"
               name="estadoRecepcion">
 
-              <option>Pendiente de recepción</option>
-              <option>Recibido</option>
-              <option>Recepción parcial</option>
+              <option value="Pendiente de recepción">
+                Pendiente de recepción
+              </option>
+
+              <option value="Recibido">
+                Recibido
+              </option>
+
+              <option value="Recepción parcial">
+                Recepción parcial
+              </option>
 
             </select>
           </div>
 
           <div class="form-group full-width">
             <label>Observaciones</label>
-            <textarea rows="3" placeholder="Detalles adicionales de la compra..."></textarea>
+
+            <textarea
+              rows="3"
+              [(ngModel)]="observaciones"
+              name="observaciones"
+              placeholder="Detalles adicionales de la compra...">
+            </textarea>
           </div>
 
         </div>
@@ -350,19 +407,51 @@
 
       <div class="receipt-notice">
         <strong>Control de recepción</strong>
+
         <p>
-          El inventario se actualizará cuando se confirme la recepción
-          de los productos.
+          El inventario se actualizará cuando se confirme
+          la recepción de los productos.
         </p>
       </div>
 
-      <button type="button" class="save-purchase" disabled>
+      <button
+        type="button"
+        class="save-purchase"
+        [disabled]="compraRegistrada"
+        (click)="registrarCompra()">
+
         ▣ &nbsp; Registrar compra
+
       </button>
 
-      <p class="summary-footer">
-        Verifica los datos antes de guardar.
-      </p>
+      @if (compraRegistrada) {
+
+        <div class="purchase-success">
+
+          <strong>¡Compra registrada!</strong>
+
+          <p>
+            Código: {{ codigoCompraRegistrada }}
+          </p>
+
+          <button
+            type="button"
+            class="new-purchase-button"
+            (click)="nuevaCompra()">
+
+            + Registrar otra compra
+
+          </button>
+
+        </div>
+
+      } @else {
+
+        <p class="summary-footer">
+          Verifica los datos antes de guardar.
+        </p>
+
+      }
 
     </aside>
 

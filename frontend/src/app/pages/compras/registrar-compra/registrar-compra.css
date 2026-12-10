@@ -417,3 +417,121 @@
   opacity: 0.55;
   cursor: not-allowed;
 }
+
+/* TABLA DE PRODUCTOS */
+
+.purchase-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.purchase-detail-table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.purchase-detail-table thead {
+  background: #f2f5ef;
+}
+
+.purchase-detail-table th {
+  padding: 12px 10px;
+  text-align: left;
+  color: #53645d;
+  font-size: 10px;
+}
+
+.purchase-detail-table td {
+  padding: 13px 10px;
+  border-bottom: 1px solid #edf0ec;
+  color: #40534b;
+  font-size: 11px;
+}
+
+.purchase-detail-table td strong {
+  color: #193f34;
+}
+
+.purchase-detail-table td small {
+  display: block;
+  margin-top: 4px;
+  color: #89938d;
+  font-size: 10px;
+}
+
+/* BOTÓN ELIMINAR */
+
+.remove-button {
+  border: 0;
+  background: #fff0ef;
+  color: #b64242;
+  border-radius: 6px;
+  padding: 7px 9px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.remove-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* MENSAJES */
+
+.message {
+  padding: 12px 14px;
+  margin-top: 14px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.error-message {
+  background: #fff0ef;
+  border: 1px solid #f2cccc;
+  color: #b64242;
+}
+
+.success-message {
+  background: #edf7ed;
+  border: 1px solid #d2e8d4;
+  color: #287153;
+}
+
+/* CONFIRMACIÓN DE COMPRA */
+
+.purchase-success {
+  margin-top: 17px;
+  padding: 13px;
+  background: #286554;
+  border-radius: 8px;
+}
+
+.purchase-success strong {
+  color: #d8f68a;
+  font-size: 13px;
+}
+
+.purchase-success p {
+  color: white;
+  font-size: 11px;
+  margin: 7px 0 12px;
+}
+
+.new-purchase-button {
+  width: 100%;
+  padding: 10px;
+  border: 0;
+  border-radius: 7px;
+  background: #d8f68a;
+  color: #174c3d;
+  font-weight: 700;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.save-purchase:disabled,
+.add-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
